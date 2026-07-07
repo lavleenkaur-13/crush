@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CRUSH Lip Butter — Hydration that tastes like cherry bliss</title>
+<meta name="description" content="CRUSH Lip Butter melts on contact, drenching your lips in juicy moisture and a glossy cherry glow. Juicy. Soft. Unapologetically you.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<!-- ═══════════ SVG DEFS (tube + cherry, reused everywhere) ═══════════ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- cherry pair -->
+    <symbol id="cherry" viewBox="0 0 100 106">
+      <path d="M38 62 C 40 40, 50 22, 64 10" stroke="var(--ink,#c23a5f)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M66 60 C 66 40, 64 24, 64 10" stroke="var(--ink,#c23a5f)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M64 10 q 16 -10 26 2 q -14 10 -26 -2" fill="var(--ink,#c23a5f)"/>
+      <circle cx="34" cy="78" r="24" fill="var(--ink,#c23a5f)"/>
+      <circle cx="70" cy="80" r="22" fill="var(--ink,#c23a5f)"/>
+      <ellipse cx="27" cy="70" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-28 27 70)"/>
+      <ellipse cx="64" cy="73" rx="6" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-28 64 73)"/>
+    </symbol>
+
+    <!-- water drop -->
+    <symbol id="drop" viewBox="0 0 64 80">
+      <path d="M32 4 C 32 4, 8 40, 8 54 a24 24 0 0 0 48 0 C 56 40, 32 4, 32 4 Z" fill="currentColor"/>
+      <ellipse cx="24" cy="52" rx="6" ry="9" fill="#fff" opacity=".5" transform="rotate(18 24 52)"/>
+    </symbol>
+
+    <!-- sparkle -->
+    <symbol id="sparkle" viewBox="0 0 64 64">
+      <path d="M32 2 C 34 18, 40 26, 62 32 C 40 38, 34 46, 32 62 C 30 46, 24 38, 2 32 C 24 26, 30 18, 32 2 Z" fill="currentColor"/>
+    </symbol>
+
+    <!-- star -->
+    <symbol id="star" viewBox="0 0 24 24">
+      <path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z" fill="currentColor"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ═══════════ NAV ═══════════ -->
+<header class="nav" id="nav">
+  <a class="nav-logo" href="#top">
+    <span class="logo-word">crush</span>
+    <svg class="logo-cherry"><use href="#cherry"/></svg>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="shop.html">Shop</a>
+    <a href="shop.html?filter=best">Best Sellers</a>
+    <a href="about.html">About</a>
+    <a href="ingredients.html">Ingredients</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+  <div class="nav-icons">
+    <button id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button id="accountBtn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5 c1.5-4.5 5-6 7.5-6 s6 1.5 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a href="cart.html" aria-label="Cart" class="cart-btn"><svg viewBox="0 0 24 24"><path d="M6 8 h12 l-1.2 12 H7.2 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8 a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="cart-count" id="cartCount">0</span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ═══════════ MARQUEE ═══════════ -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <div class="m-group">
+      <span>juicy</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>soft</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>hydrating</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>vegan</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>cruelty-free</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>glossy</span><svg class="m-cherry"><use href="#cherry"/></svg>
+    </div>
+    <div class="m-group">
+      <span>juicy</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>soft</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>hydrating</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>vegan</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>cruelty-free</span><svg class="m-cherry"><use href="#cherry"/></svg>
+      <span>glossy</span><svg class="m-cherry"><use href="#cherry"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+      <a class="hero-pill reveal" href="#collection">
+        <svg class="pill-cherry"><use href="#cherry"/></svg>
+        new shade &mdash; juicy cherry
+        <span class="pill-arrow">→</span>
+      </a>
+      <h1 class="reveal d1">
+        hydration that tastes<br>
+        like <em>cherry&nbsp;bliss</em><svg class="h1-cherry"><use href="#cherry"/></svg>
+      </h1>
+      <p class="hero-sub reveal d2">CRUSH Lip Butter melts on contact, drenching your lips in juicy moisture and a glossy cherry glow.</p>
+      <div class="hero-cta reveal d3">
+        <a class="btn btn-solid" href="#collection">Shop Now <span class="btn-arrow">→</span></a>
+        <a class="hero-link" href="#collection">find your flavor</a>
+      </div>
+      <p class="hero-rating reveal d4">
+        <span class="stars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+        4.9 &middot; from 2,400+ verified reviews
+      </p>
+  </div>
+</section>
+
+<!-- ═══════════ COLLECTION ═══════════ -->
+<section class="collection" id="collection">
+  <div class="collection-inner">
+  <div class="collection-head reveal">
+    <div>
+      <p class="eyebrow">Our Collection</p>
+      <h2>find your <em>flavor</em> <svg class="h2-cherry"><use href="#cherry"/></svg></h2>
+    </div>
+    <a class="btn btn-ghost" href="shop.html">View All <span class="btn-arrow">→</span></a>
+  </div>
+
+  <div class="products-shell">
+  <button class="rev-arrow" id="prodPrev" aria-label="Previous products">←</button>
+  <div class="product-row" id="productRow">
+
+    <article class="product reveal">
+      <div class="product-art"><span class="tag">Best Seller</span>
+        <img src="images/product-juicy-cherry.jpg" alt="CRUSH Juicy Cherry lip butter tube splashing among cherries" loading="lazy">
+      </div>
+      <h3>Juicy Cherry</h3>
+      <p>A juicy burst of sweet cherries.</p>
+      <div class="stars" aria-label="Rated 4.9 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.9)</span></div>
+      <span class="price">₹499</span>
+      <button class="add-btn" data-name="Juicy Cherry">add to bag</button>
+    </article>
+
+    <article class="product reveal d1">
+      <div class="product-art">
+        <img src="images/product-lip-oil.jpg" alt="CRUSH juicy cherry lip oil bottle with doe-foot applicator among cherries" loading="lazy">
+      </div>
+      <h3>Lip Oil</h3>
+      <p>Glassy shine, zero stickiness.</p>
+      <div class="stars s45" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.8)</span></div>
+      <span class="price">₹599</span>
+      <button class="add-btn" data-name="Lip Oil">add to bag</button>
+    </article>
+
+    <article class="product reveal d2">
+      <div class="product-art">
+        <img src="images/product-balm-pod.jpg" alt="CRUSH cherry-shaped lip balm pod with mirror and LED light" loading="lazy">
+      </div>
+      <h3>Cherry Balm Pod</h3>
+      <p>Balm, mirror &amp; LED — on the go.</p>
+      <div class="stars s40" aria-label="Rated 4.9 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.9)</span></div>
+      <span class="price">₹649</span>
+      <button class="add-btn" data-name="Cherry Balm Pod">add to bag</button>
+    </article>
+
+    <article class="product reveal d3">
+      <div class="product-art">
+        <img src="images/product-lip-mist.jpg" alt="CRUSH juicy cherry lip mist spray bottle with its box" loading="lazy">
+      </div>
+      <h3>Lip Mist</h3>
+      <p>A juicy spritz of hydration.</p>
+      <div class="stars s45" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.8)</span></div>
+      <span class="price">₹549</span>
+      <button class="add-btn" data-name="Lip Mist">add to bag</button>
+    </article>
+
+    <article class="product reveal d4">
+      <div class="product-art"><span class="tag">Gift Set</span>
+        <img src="images/product-lip-kit.jpg" alt="CRUSH juicy cherry lip care kit box with lip butter, oil, scrub and sleeping mask" loading="lazy">
+      </div>
+      <h3>Lip Care Kit</h3>
+      <p>Butter, oil, scrub &amp; mask.</p>
+      <div class="stars s45" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.8)</span></div>
+      <span class="price">₹1,299</span>
+      <button class="add-btn" data-name="Lip Care Kit">add to bag</button>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-art">
+        <img src="images/product-plumping-gloss.jpg" alt="CRUSH juicy cherry lip plumping gloss bottle with doe-foot applicator" loading="lazy">
+      </div>
+      <h3>Plumping Gloss</h3>
+      <p>Instant plump, high shine.</p>
+      <div class="stars s45" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.8)</span></div>
+      <span class="price">₹649</span>
+      <button class="add-btn" data-name="Plumping Gloss">add to bag</button>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-art">
+        <img src="images/product-lip-serum.jpg" alt="CRUSH juicy cherry lip serum bottle with dropper" loading="lazy">
+      </div>
+      <h3>Lip Serum</h3>
+      <p>Hydrate, smooth &amp; plump.</p>
+      <div class="stars" aria-label="Rated 4.9 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.9)</span></div>
+      <span class="price">₹799</span>
+      <button class="add-btn" data-name="Lip Serum">add to bag</button>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-art">
+        <img src="images/product-sleeping-mask.jpg" alt="CRUSH juicy cherry lip sleeping mask jar with applicator" loading="lazy">
+      </div>
+      <h3>Lip Sleeping Mask</h3>
+      <p>Nourish &amp; repair overnight.</p>
+      <div class="stars" aria-label="Rated 4.9 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.9)</span></div>
+      <span class="price">₹699</span>
+      <button class="add-btn" data-name="Lip Sleeping Mask">add to bag</button>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-art">
+        <img src="images/product-lip-oil-watermelon.jpg" alt="CRUSH watermelon splash lip oil bottle with watermelon wedges" loading="lazy">
+      </div>
+      <h3>Watermelon Lip Oil</h3>
+      <p>Watermelon splash, glassy glide.</p>
+      <div class="stars s45" aria-label="Rated 4.8 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.8)</span></div>
+      <span class="price">₹599</span>
+      <button class="add-btn" data-name="Watermelon Lip Oil">add to bag</button>
+    </article>
+
+    <article class="product reveal">
+      <div class="product-art"><span class="tag">New</span>
+        <img src="images/product-discovery-set.jpg" alt="CRUSH mini discovery set box with five lip care minis" loading="lazy">
+      </div>
+      <h3>Mini Discovery Set</h3>
+      <p>5 minis. One juicy ritual.</p>
+      <div class="stars" aria-label="Rated 4.9 out of 5"><i></i><i></i><i></i><i></i><i></i><span>(4.9)</span></div>
+      <span class="price">₹1,499</span>
+      <button class="add-btn" data-name="Mini Discovery Set">add to bag</button>
+    </article>
+
+  </div>
+  <button class="rev-arrow" id="prodNext" aria-label="Next products">→</button>
+  </div>
+  </div>
+</section>
+
+<!-- ═══════════ TEXTURE & FEEL ═══════════ -->
+<section class="textures" id="textures">
+  <div class="textures-head reveal">
+    <p class="eyebrow">What's Inside</p>
+    <h2>texture &amp; <em>feel</em> <svg class="h2-cherry"><use href="#cherry"/></svg></h2>
+  </div>
+  <div class="texture-grid">
+    <figure class="texture reveal"><img src="images/texture-cherry-glass.jpg" alt="Cherry in a glass of sparkling water" loading="lazy"><figcaption>Juicy</figcaption></figure>
+    <figure class="texture reveal d1"><img src="images/texture-shea.jpg" alt="Raw shea butter chunks" loading="lazy"><figcaption>Buttery</figcaption></figure>
+    <figure class="texture reveal d2"><img src="images/texture-swatches.jpg" alt="Three glossy lip butter swatches" loading="lazy"><figcaption>Dewy</figcaption></figure>
+    <figure class="texture reveal d3"><img src="images/texture-blossom.jpg" alt="Soft pink cherry blossoms" loading="lazy"><figcaption>Soft</figcaption></figure>
+  </div>
+</section>
+
+<!-- ═══════════ FEELING / ABOUT ═══════════ -->
+<section class="feeling" id="feeling">
+  <div class="feeling-card reveal">
+    <div class="feeling-art">
+      <img src="images/feeling-model.jpg" alt="Model applying CRUSH juicy cherry lip butter, surrounded by cherry blossoms" loading="lazy">
+    </div>
+    <div class="feeling-copy">
+      <svg class="h2-cherry solo"><use href="#cherry"/></svg>
+      <h2>more than a gloss.<br>it’s a <em>feeling.</em></h2>
+      <p>Made with skin-loving ingredients and juicy flavors that make every swipe feel like a treat.</p>
+      <a class="btn btn-solid" href="about.html">Learn More <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ COLLECTION BANNER ═══════════ -->
+<section class="lineup">
+  <img class="lineup-bg" src="images/collection-lineup.jpg" alt="All five CRUSH lip butter flavors lying in rippling pink water" loading="lazy">
+  <div class="lineup-copy">
+    <div class="lineup-card reveal">
+      <p class="eyebrow">The Full Lineup</p>
+      <h2>one crush is<br><em>never enough.</em></h2>
+      <p class="lineup-sub">Five juicy flavors. One dreamy formula. Collect them all.</p>
+      <a class="btn btn-solid" href="shop.html">Shop The Collection <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ REVIEWS ═══════════ -->
+<section class="reviews" id="reviews">
+  <h2 class="reviews-title reveal">loved by <em>you</em> <svg class="h2-cherry"><use href="#cherry"/></svg></h2>
+
+  <div class="reviews-shell reveal">
+    <button class="rev-arrow" id="revPrev" aria-label="Previous reviews">←</button>
+    <div class="reviews-track" id="revTrack">
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“This lip butter is everything! Super hydrating, non-sticky and the cherry scent is addictive.”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#f6a5b8;--a2:#e05c7d">A</span><span><strong>Aanya S.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“The texture is so smooth and it gives my lips the perfect glossy look. Absolutely in love!”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#e8c3f0;--a2:#a06cc4">M</span><span><strong>Mehak R.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“Finally a lip product that hydrates and looks amazing. My new everyday must-have!”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#ffd9ae;--a2:#e89a52">R</span><span><strong>Riya T.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“Watermelon Splash lives on my desk, in my bag, everywhere. It feels like a treat every single time.”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#f9b8cb;--a2:#d05c85">S</span><span><strong>Sana K.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“Melts in like butter and the glow lasts for hours. Ten out of ten, no notes.”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#c9e8f5;--a2:#5c9fc4">Z</span><span><strong>Zoya M.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+      <figure class="review">
+        <div class="stars"><i></i><i></i><i></i><i></i><i></i></div>
+        <blockquote>“Bought one of every flavor for my friends. Prettiest little gift and they all loved it.”</blockquote>
+        <figcaption><span class="avatar" style="--a1:#ffe3c2;--a2:#dd8f4a">N</span><span><strong>Nikita D.</strong><em>Verified Buyer</em></span></figcaption>
+      </figure>
+    </div>
+    <button class="rev-arrow" id="revNext" aria-label="Next reviews">→</button>
+  </div>
+  <div class="rev-dots" id="revDots"></div>
+</section>
+
+<!-- ═══════════ TAGLINE BANNER ═══════════ -->
+<section class="tagline-banner">
+  <img src="images/banner-cherries.jpg" alt="Cherries splashing into pink water" loading="lazy">
+  <p class="reveal">Juicy. Soft. <em>Unapologetically you.</em></p>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="f-brand">
+      <a class="nav-logo" href="#top"><span class="logo-word">crush</span><svg class="logo-cherry"><use href="#cherry"/></svg></a>
+      <p>Juicy. Soft. Unapologetically you.<br>Lip care that feels as good as it looks.</p>
+      <div class="socials">
+        <a href="#" data-soon aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
+        <a href="#" data-soon aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3 v11.5 a4 4 0 1 1 -4 -4 M14 5 c.8 2.4 2.6 4 5 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        <a href="#" data-soon aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8 a3 3 0 0 1 1.5 5.6 L11 21 M12 8 a3 3 0 0 0 -1.4 5.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <a href="#" data-soon aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 9.8 v5.4 l4.6-2.7z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+
+    <div class="f-news">
+      <h4>Newsletter</h4>
+      <p>Get the juiciest updates &amp; exclusive offers!</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+      <div class="f-badges">
+        <span><svg viewBox="0 0 24 24"><path d="M12 3 4.5 6 v6 c0 4.6 3.2 7.6 7.5 9 4.3-1.4 7.5-4.4 7.5-9 V6z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Secure<br>Payment</span>
+        <span><svg viewBox="0 0 24 24"><path d="M3 7 h11 v10 H3z M14 10 h4 l3 3 v4 h-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="7.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="16.5" cy="17" r="1.8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Fast<br>Delivery</span>
+        <span><svg viewBox="0 0 24 24"><path d="M4 9 a8 8 0 0 1 15.5 2 M20 15 a8 8 0 0 1 -15.5 -2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4 4 v5 h5 M20 20 v-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Easy<br>Returns</span>
+      </div>
+    </div>
+
+    <div class="f-col">
+      <h4>Shop</h4>
+      <a href="shop.html">All Products</a><a href="shop.html?filter=best">Best Sellers</a><a href="shop.html?filter=new">New Arrivals</a><a href="shop.html?filter=bundles">Bundles</a><a href="shop.html?filter=bundles">Gift Sets</a>
+    </div>
+    <div class="f-col">
+      <h4>Help</h4>
+      <a href="help.html#faqs">FAQs</a><a href="help.html#shipping">Shipping &amp; Delivery</a><a href="help.html#returns">Returns &amp; Refunds</a><a href="help.html#contact">Contact Us</a><a href="help.html#track">Track Order</a>
+    </div>
+    <div class="f-col">
+      <h4>About</h4>
+      <a href="about.html">Our Story</a><a href="ingredients.html">Ingredients</a><a href="journal.html">Journal</a><a href="about.html#sustainability">Sustainability</a><a href="about.html#careers">Careers</a>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2026 Crush Lip Butter. All rights reserved.</p>
+    <div><a href="#" data-soon>Privacy Policy</a><a href="#" data-soon>Terms &amp; Conditions</a></div>
+  </div>
+
+</footer>
+
+<!-- ═══════════ OVERLAYS ═══════════ -->
+<div class="overlay" id="searchOverlay" aria-hidden="true">
+  <div class="overlay-card">
+    <button class="overlay-close" data-close aria-label="Close">×</button>
+    <h3>search crush</h3>
+    <p class="overlay-sub">Find your next lip obsession.</p>
+    <form class="news-form" id="searchForm">
+      <input type="text" placeholder="try “lip oil”…" aria-label="Search products">
+      <button type="submit">search</button>
+    </form>
+  </div>
+</div>
+<div class="overlay" id="accountOverlay" aria-hidden="true">
+  <div class="overlay-card">
+    <button class="overlay-close" data-close aria-label="Close">×</button>
+    <h3>hey, cutie <svg class="h2-cherry" style="width:22px;height:24px"><use href="#cherry"/></svg></h3>
+    <p class="overlay-sub">Sign in for juicy perks &amp; order tracking.</p>
+    <form class="account-form" id="accountForm">
+      <input type="email" required placeholder="Email address">
+      <input type="password" required placeholder="Password">
+      <button class="btn btn-solid" type="submit">sign in</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>

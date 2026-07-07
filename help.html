@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Help — CRUSH Lip Butter</title>
+<meta name="description" content="CRUSH help center — FAQs, shipping & delivery, returns & refunds, contact us and order tracking.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Poppins:wght@300;400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="cherry" viewBox="0 0 100 106">
+      <path d="M38 62 C 40 40, 50 22, 64 10" stroke="var(--ink,#c23a5f)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M66 60 C 66 40, 64 24, 64 10" stroke="var(--ink,#c23a5f)" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M64 10 q 16 -10 26 2 q -14 10 -26 -2" fill="var(--ink,#c23a5f)"/>
+      <circle cx="34" cy="78" r="24" fill="var(--ink,#c23a5f)"/>
+      <circle cx="70" cy="80" r="22" fill="var(--ink,#c23a5f)"/>
+      <ellipse cx="27" cy="70" rx="7" ry="4" fill="#fff" opacity=".55" transform="rotate(-28 27 70)"/>
+      <ellipse cx="64" cy="73" rx="6" ry="3.5" fill="#fff" opacity=".55" transform="rotate(-28 64 73)"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="nav-logo" href="index.html">
+    <span class="logo-word">crush</span>
+    <svg class="logo-cherry"><use href="#cherry"/></svg>
+  </a>
+  <nav class="nav-links" id="navLinks">
+    <a href="shop.html">Shop</a>
+    <a href="shop.html?filter=best">Best Sellers</a>
+    <a href="about.html">About</a>
+    <a href="ingredients.html">Ingredients</a>
+    <a href="journal.html">Journal</a>
+  </nav>
+  <div class="nav-icons">
+    <button id="searchBtn" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <button id="accountBtn" aria-label="Account"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4.5 20.5 c1.5-4.5 5-6 7.5-6 s6 1.5 7.5 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+    <a href="cart.html" aria-label="Cart" class="cart-btn"><svg viewBox="0 0 24 24"><path d="M6 8 h12 l-1.2 12 H7.2 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8 a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span class="cart-count" id="cartCount">0</span></a>
+    <button class="nav-burger" id="navBurger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="page-hero">
+  <h1>here to <em>help</em> <svg class="h2-cherry"><use href="#cherry"/></svg></h1>
+  <p>Everything you need to know — and a direct line to us.</p>
+</section>
+
+<section class="page-section" id="faqs">
+  <div class="faq reveal">
+    <details>
+      <summary>Is CRUSH really vegan &amp; cruelty-free?</summary>
+      <p>Yes — every single product is 100% vegan and never tested on animals. It's a promise we'll never break.</p>
+    </details>
+    <details>
+      <summary>Is it safe for sensitive lips?</summary>
+      <p>All formulas are dermatologically tested and free from parabens, sulfates and synthetic dyes. If you have known allergies, check the full ingredient list on each product page.</p>
+    </details>
+    <details>
+      <summary>How long does one tube last?</summary>
+      <p>With daily use, a 10mL lip butter typically lasts 2–3 months. A little goes a long, glossy way.</p>
+    </details>
+    <details>
+      <summary>Can I layer products together?</summary>
+      <p>Absolutely — that's the fun part. Try serum first, butter on top for day, and the sleeping mask at night.</p>
+    </details>
+    <details id="shipping">
+      <summary>Shipping &amp; delivery</summary>
+      <p>Orders ship within 24 hours, Monday–Saturday. Metro cities receive orders in 2–3 days, everywhere else in 4–6 days. Free shipping on orders above ₹499.</p>
+    </details>
+    <details id="returns">
+      <summary>Returns &amp; refunds</summary>
+      <p>Unopened products can be returned within 14 days of delivery for a full refund. If anything arrives damaged, message us with a photo and we'll replace it right away — no questions asked.</p>
+    </details>
+  </div>
+</section>
+
+<section class="page-section" id="track" style="padding-top:0">
+  <div class="glass-panel reveal">
+    <h2>track your <em>order</em></h2>
+    <p>Pop in your order ID (it's in your confirmation email).</p>
+    <form class="mini-form" data-toast="Your order is on its way! Arriving in 2–3 days 🍒">
+      <input type="text" required placeholder="Order ID e.g. CRUSH-10234" aria-label="Order ID">
+      <button class="btn btn-solid" type="submit">track</button>
+    </form>
+  </div>
+</section>
+
+<section class="page-section" id="contact" style="padding-top:0">
+  <div class="glass-panel reveal">
+    <h2>contact <em>us</em></h2>
+    <p>Questions, ideas, or just want to say hi? We reply within 24 hours.</p>
+    <form class="mini-form" data-toast="Message sent! We’ll get back to you within 24 hours 🍒">
+      <input type="text" required placeholder="Your name" aria-label="Your name">
+      <input type="email" required placeholder="Email address" aria-label="Email address">
+      <textarea required placeholder="Your message…" aria-label="Your message"></textarea>
+      <button class="btn btn-solid" type="submit">send message</button>
+    </form>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="f-brand">
+      <a class="nav-logo" href="index.html"><span class="logo-word">crush</span><svg class="logo-cherry"><use href="#cherry"/></svg></a>
+      <p>Juicy. Soft. Unapologetically you.<br>Lip care that feels as good as it looks.</p>
+      <div class="socials">
+        <a href="#" data-soon aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></svg></a>
+        <a href="#" data-soon aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M14 3 v11.5 a4 4 0 1 1 -4 -4 M14 5 c.8 2.4 2.6 4 5 4.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></a>
+        <a href="#" data-soon aria-label="Pinterest"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 8 a3 3 0 0 1 1.5 5.6 L11 21 M12 8 a3 3 0 0 0 -1.4 5.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></a>
+        <a href="#" data-soon aria-label="YouTube"><svg viewBox="0 0 24 24"><rect x="2.5" y="6" width="19" height="13" rx="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M10.5 9.8 v5.4 l4.6-2.7z" fill="currentColor"/></svg></a>
+      </div>
+    </div>
+    <div class="f-news">
+      <h4>Newsletter</h4>
+      <p>Get the juiciest updates &amp; exclusive offers!</p>
+      <form class="news-form" id="newsForm">
+        <input type="email" placeholder="Enter your email" required aria-label="Email address">
+        <button type="submit">Subscribe</button>
+      </form>
+    </div>
+    <div class="f-col">
+      <h4>Shop</h4>
+      <a href="shop.html">All Products</a><a href="shop.html?filter=best">Best Sellers</a><a href="shop.html?filter=new">New Arrivals</a><a href="shop.html?filter=bundles">Bundles</a><a href="shop.html?filter=bundles">Gift Sets</a>
+    </div>
+    <div class="f-col">
+      <h4>Help</h4>
+      <a href="help.html#faqs">FAQs</a><a href="help.html#shipping">Shipping &amp; Delivery</a><a href="help.html#returns">Returns &amp; Refunds</a><a href="help.html#contact">Contact Us</a><a href="help.html#track">Track Order</a>
+    </div>
+    <div class="f-col">
+      <h4>About</h4>
+      <a href="about.html">Our Story</a><a href="ingredients.html">Ingredients</a><a href="journal.html">Journal</a><a href="about.html#sustainability">Sustainability</a><a href="about.html#careers">Careers</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Crush Lip Butter. All rights reserved.</p>
+    <div><a href="#" data-soon>Privacy Policy</a><a href="#" data-soon>Terms &amp; Conditions</a></div>
+  </div>
+</footer>
+
+<div class="overlay" id="searchOverlay" aria-hidden="true">
+  <div class="overlay-card">
+    <button class="overlay-close" data-close aria-label="Close">×</button>
+    <h3>search crush</h3>
+    <p class="overlay-sub">Find your next lip obsession.</p>
+    <form class="news-form" id="searchForm">
+      <input type="text" placeholder="try “lip oil”…" aria-label="Search products">
+      <button type="submit">search</button>
+    </form>
+  </div>
+</div>
+<div class="overlay" id="accountOverlay" aria-hidden="true">
+  <div class="overlay-card">
+    <button class="overlay-close" data-close aria-label="Close">×</button>
+    <h3>hey, cutie <svg class="h2-cherry" style="width:22px;height:24px"><use href="#cherry"/></svg></h3>
+    <p class="overlay-sub">Sign in for juicy perks &amp; order tracking.</p>
+    <form class="account-form" id="accountForm">
+      <input type="email" required placeholder="Email address">
+      <input type="password" required placeholder="Password">
+      <button class="btn btn-solid" type="submit">sign in</button>
+    </form>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/script.js"></script>
+</body>
+</html>
